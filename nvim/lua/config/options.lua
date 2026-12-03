@@ -19,7 +19,7 @@ vim.opt.pumblend = 0 -- ポップアップメニューの不透明度
 -- Ensure clipboard works properly on Windows, macOS, and Linux
 vim.opt.clipboard = "unnamedplus"
 
-if vim.fn.has("wsl") == 1 then
+if vim.fn.has("wsl") == 1 or vim.env.WSL_DISTRO_NAME ~= nil then
   -- WSL2 environment - use Windows clipboard via clip.exe
   vim.g.clipboard = {
     name = "wsl-clipboard",
@@ -28,8 +28,8 @@ if vim.fn.has("wsl") == 1 then
       ["*"] = "clip.exe",
     },
     paste = {
-      ["+"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text))",
-      ["*"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text))",
+      ["+"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text).ToString().Replace(\"`r\", \"\"))",
+      ["*"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text).ToString().Replace(\"`r\", \"\"))",
     },
     cache_enabled = 1,
   }
@@ -42,8 +42,8 @@ elseif vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1 then
       ["*"] = "clip.exe",
     },
     paste = {
-      ["+"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text))",
-      ["*"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text))",
+      ["+"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text).ToString().Replace(\"`r\", \"\"))",
+      ["*"] = "powershell.exe -Command [Console]::Out.Write($(Get-Clipboard -Raw -Format Text).ToString().Replace(\"`r\", \"\"))",
     },
     cache_enabled = 1,
   }

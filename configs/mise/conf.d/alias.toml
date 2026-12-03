@@ -17,6 +17,9 @@ vi = "nvim"
 "....." = "cd ../../../.."
 "p/" = "cd $(git rev-parse --show-toplevel)"
 
+
+hx = 'eval "$(cat ~/.zsh_history | fzf)"'
+
 tkw = "mise run tkw"
 yd = "mise run yd"
 see = "mise run see"
@@ -24,7 +27,6 @@ fkill = "mise run fkill"
 g = "mise run g"
 py = "mise run py"
 ipy = "mise run ipy"
-hx = 'eval "$(cat ~/.zsh_history | fzf)"'
 hc = "mise run hc"
 fps = "ps aux | fzf | awk '{print $2}'"
 vide = "mise run vide"
