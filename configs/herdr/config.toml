@@ -1,0 +1,58 @@
+# Herdr configuration: ~/.config/herdr/config.toml
+# Keep the prefix aligned with .tmux.conf. When Herdr runs inside tmux,
+# press F1 to pass keys through the outer tmux, then F3 to re-enable it.
+onboarding = false
+
+[theme]
+name = "tokyo-night"
+
+[keys]
+prefix = "ctrl+a"
+
+# Match the tmux window/session actions where Herdr has an equivalent.
+help = "prefix+?"
+detach = "prefix+q"
+reload_config = "prefix+r"
+goto = "prefix+ctrl+f"
+new_tab = "prefix+c"
+rename_tab = "prefix+comma"
+close_tab = "prefix+&"
+previous_tab = "prefix+p"
+next_tab = "prefix+n"
+switch_tab = "prefix+1..9"
+
+# tmux-pain-control style pane navigation, splitting, and resizing.
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+split_vertical = ["prefix+|", "prefix+v"]
+split_horizontal = "prefix+minus"
+close_pane = "prefix+x"
+zoom = "prefix+z"
+copy_mode = "prefix+["
+resize_mode = "prefix+shift+r"
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+
+# Herdr-only workspace navigation and its agent-aware sidebar remain available.
+workspace_picker = "prefix+w"
+new_workspace = "prefix+shift+n"
+rename_workspace = "prefix+shift+w"
+close_workspace = "prefix+shift+d"
+toggle_sidebar = "prefix+b"
+
+[ui]
+tab_bar_position = "bottom"
+pane_borders = "auto"
+pane_outer_borders = false
+
+# Preserve the existing Herdr notification preference.
+[ui.toast]
+delivery = "herdr"

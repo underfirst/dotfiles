@@ -111,6 +111,24 @@ ln -s ~/dotfiles/.vimrc ~/.vimrc
 ln -s ~/dotfiles/vim ~/.vim
 
 mkdir -p ~/.config
+mkdir -p ~/.config/herdr
+if [ -e ~/.config/herdr/config.toml ] && [ ! -L ~/.config/herdr/config.toml ]; then
+  herdr_config_backup="$HOME/.config/herdr/config.toml.backup.$(date +%Y%m%d%H%M%S)"
+  mv ~/.config/herdr/config.toml "$herdr_config_backup" || exit 1
+fi
+ln -sfn ~/dotfiles/configs/herdr/config.toml ~/.config/herdr/config.toml
+
+# GitHub Copilot CLI skills are instruction files, separate from Herdr's UI config.
+copilot_home="${COPILOT_HOME:-$HOME/.copilot}"
+copilot_skills_dir="$copilot_home/skills"
+copilot_herdr_orchestrator="$copilot_skills_dir/herdr-copilot-orchestrator"
+mkdir -p "$copilot_skills_dir"
+if [ -e "$copilot_herdr_orchestrator" ] && [ ! -L "$copilot_herdr_orchestrator" ]; then
+  copilot_skill_backup="$copilot_herdr_orchestrator.backup.$(date +%Y%m%d%H%M%S)"
+  mv "$copilot_herdr_orchestrator" "$copilot_skill_backup" || exit 1
+fi
+ln -sfn "$HOME/dotfiles/configs/copilot/skills/herdr-copilot-orchestrator" "$copilot_herdr_orchestrator"
+
 ln -s ~/dotfiles/nvim ~/.config/nvim
 if [ ! -e ~/.config/mise ]; then
   ln -s ~/dotfiles/configs/mise ~/.config/mise

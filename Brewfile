@@ -51,6 +51,8 @@ brew "poppler"
 brew "fd"
 brew "doxx"
 brew "yazi"
+brew "herdr"
+brew "terminal-browser"
 
 # misc
 brew "little-cms2"
@@ -100,6 +102,7 @@ brew "ec"
 cask "font-hack-nerd-font"
 
 
+
 if OS.mac?
   # utils
   brew "jpegoptim"
@@ -112,7 +115,6 @@ if OS.mac?
   brew "ddgr"
 
   # app
-  cask "jordanbaird-ice"
   cask "ghostty"
   cask "cmd-eikana"
   cask "docker"
@@ -121,7 +123,6 @@ if OS.mac?
   cask "alfred"
   cask "google-chrome"
   cask "bettertouchtool"
-  cask "todoist"
   cask "1password"
   cask "slack"
   cask "spotify"
