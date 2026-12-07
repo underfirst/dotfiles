@@ -1,7 +1,7 @@
 [shell_alias]
 c = "clear"
 gg = "lazygit"
-gd = 'cd -- "$(mise run gd)"'
+gd = 'cd -- "$(mise run --raw --quiet gd)"'
 f = "find . -name"
 l = 'ls -alh'
 ls = "eza --icons --git"

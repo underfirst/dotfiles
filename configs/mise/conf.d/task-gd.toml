@@ -6,7 +6,7 @@ dir = "{{cwd}}"
 run = '''
 #!/usr/bin/env zsh
 typeset -a candidates
-typeset path branch selected
+typeset repo_path worktree_path branch selected selected_path
 
 if (( ! $+commands[fzf] )); then
   print -u2 'gd: fzf is not installed'
@@ -14,14 +14,14 @@ if (( ! $+commands[fzf] )); then
 fi
 
 if (( $+commands[ghq] )); then
-  while IFS= read -r path; do
-    [[ -n $path ]] && candidates+=("repo"$'\t'"$path")
+  while IFS= read -r repo_path; do
+    [[ -n $repo_path ]] && candidates+=("repo"$'\t'"$repo_path")
   done < <(ghq list --full-path)
 fi
 
 if (( $+commands[gwq] && $+commands[jq] )); then
-  while IFS=$'\t' read -r branch path; do
-    [[ -n $path ]] && candidates+=("worktree: $branch"$'\t'"$path")
+  while IFS=$'\t' read -r branch worktree_path; do
+    [[ -n $worktree_path ]] && candidates+=("worktree: $branch"$'\t'"$worktree_path")
   done < <(gwq list -g --json 2>/dev/null | jq -r '.[] | select(.is_main != true) | "\\(.branch)\\t\\(.path)"')
 fi
 
@@ -36,5 +36,6 @@ if [[ -z $selected ]]; then
   exit 0
 fi
 
-print -r -- "${selected#*$'\t'}"
+selected_path=${selected#*$'\t'}
+print -r -- "$selected_path"
 '''
