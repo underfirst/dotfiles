@@ -1,0 +1,6 @@
+# Ctrl+Alt avoids the Windows key shortcuts reserved by the OS.
+[[keys.command]]
+key = "ctrl+alt+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "toggle review pane"

@@ -53,6 +53,8 @@ brew bundle install
 
 source ~/.zshrc
 
+# herdr-core
+curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 pipx install sqlit-tui
 
 # Install cod
@@ -111,16 +113,18 @@ ln -s ~/dotfiles/.vimrc ~/.vimrc
 ln -s ~/dotfiles/vim ~/.vim
 
 mkdir -p ~/.config
-mkdir -p ~/.config/herdr
-if [ -e ~/.config/herdr/config.toml ] && [ ! -L ~/.config/herdr/config.toml ]; then
-  herdr_config_backup="$HOME/.config/herdr/config.toml.backup.$(date +%Y%m%d%H%M%S)"
-  mv ~/.config/herdr/config.toml "$herdr_config_backup" || exit 1
-fi
-ln -sfn ~/dotfiles/configs/herdr/config.toml ~/.config/herdr/config.toml
-
-# GitHub Copilot CLI skills are instruction files, separate from Herdr's UI config.
 copilot_home="${COPILOT_HOME:-$HOME/.copilot}"
 copilot_skills_dir="$copilot_home/skills"
+agents_skills_dir="$HOME/.agents/skills"
+herdr_platform="linux"
+if [ "$(uname)" = 'Darwin' ]; then
+  herdr_platform="macos"
+fi
+herdr_config_path="${HERDR_CONFIG_PATH:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr/config.toml}"
+bash "$HOME/dotfiles/configs/herdr/setup.sh" \
+  "$herdr_platform" "$herdr_config_path" "$copilot_skills_dir" "$agents_skills_dir" || exit 1
+
+# This custom Copilot skill coordinates workers; Herdr's built-in skill is installed above.
 copilot_herdr_orchestrator="$copilot_skills_dir/herdr-copilot-orchestrator"
 mkdir -p "$copilot_skills_dir"
 if [ -e "$copilot_herdr_orchestrator" ] && [ ! -L "$copilot_herdr_orchestrator" ]; then
@@ -128,6 +132,9 @@ if [ -e "$copilot_herdr_orchestrator" ] && [ ! -L "$copilot_herdr_orchestrator" 
   mv "$copilot_herdr_orchestrator" "$copilot_skill_backup" || exit 1
 fi
 ln -sfn "$HOME/dotfiles/configs/copilot/skills/herdr-copilot-orchestrator" "$copilot_herdr_orchestrator"
+
+# Install shared Agent Skills into all detected supported global integrations.
+npx --yes skills add "$HOME/dotfiles/configs/skills" --global --all
 
 ln -s ~/dotfiles/nvim ~/.config/nvim
 if [ ! -e ~/.config/mise ]; then

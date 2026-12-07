@@ -1,0 +1,4 @@
+# GitHub source, plugin id, supported setup platforms (all or unix)
+ChmaraX/herdr-nvim chmarax.herdr-nvim all
+persiyanov/herdr-reviewr persiyanov.reviewr all
+ChmaraX/herdr-gitview chmarax.gitview unix

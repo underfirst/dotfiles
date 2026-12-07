@@ -1,4 +1,5 @@
 # Herdr configuration: ~/.config/herdr/config.toml
+# Shared base; setup appends keys.<platform>.toml for direct shortcuts.
 # Keep the prefix aligned with .tmux.conf. When Herdr runs inside tmux,
 # press F1 to pass keys through the outer tmux, then F3 to re-enable it.
 onboarding = false
@@ -14,7 +15,7 @@ help = "prefix+?"
 detach = "prefix+q"
 reload_config = "prefix+r"
 goto = "prefix+ctrl+f"
-new_tab = "prefix+c"
+new_tab = "prefix+t"
 rename_tab = "prefix+comma"
 close_tab = "prefix+&"
 previous_tab = "prefix+p"
@@ -48,7 +49,27 @@ rename_workspace = "prefix+shift+w"
 close_workspace = "prefix+shift+d"
 toggle_sidebar = "prefix+b"
 
+[[keys.command]]
+key = "prefix+e"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.toggle"
+description = "nvim sidebar"
+
+[[keys.command]]
+key = "prefix+o"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.pick-file"
+description = "open file from agent output"
+[[keys.command]]
+key = "prefix+ctrl+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "toggle review pane"
+
 [ui]
+prompt_new_tab_name = false
+# Copy mouse-selected text; SSH clipboard writes still depend on OSC 52 support upstream.
+copy_on_select = true
 tab_bar_position = "bottom"
 pane_borders = "auto"
 pane_outer_borders = false
@@ -56,3 +77,20 @@ pane_outer_borders = false
 # Preserve the existing Herdr notification preference.
 [ui.toast]
 delivery = "herdr"
+
+[ui.toast.clipboard]
+enabled = true
+position = "bottom-center"
+
+[ui.sidebar.spaces]
+rows = [
+  [
+    "state_icon",
+    "workspace",
+    "branch",
+    "git_status",
+  ],
+  [
+    { token = "$topic", bold = true, dim = false },
+  ],
+]
