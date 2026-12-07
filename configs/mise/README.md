@@ -24,6 +24,7 @@ Docker では `SYNC_TRANSPORT = "docker"`、`SYNC_CONTAINER`、
 | コマンド | 内容 |
 | --- | --- |
 | `mise run init` | ディレクトリ構造、example feature、テンプレートを補完する |
+| `mise run install-conventions` | 分割した規約を `.conventions/` へ配置する |
 | `mise run add <module>` | feature とテストの雛形を追加する |
 | `mise run lint` | `uv run ruff check --fix src/` を実行する |
 | `mise run migrate <message>` | Alembic revision 作成後に `upgrade head` を行う |
@@ -46,3 +47,12 @@ mise run sync --include-data --include-root
 
 `watch-sync` と `watch-lint` は `watchexec` を必要とします。mise が初回に自動導入します。
 事前に導入する場合は `mise install --include-task-tools` を実行してください。
+
+`init` は既存プロジェクトに不足分の `.conventions/` ファイルを配置します。
+規約だけを導入する場合や後から不足ファイルを補う場合は
+`mise run install-conventions` を実行します。
+配置済みの空でない規約ファイルは上書きしません。
+ルートの `AGENTS.md` には `.conventions/INDEX.md` を読むための案内を追記します。
+
+`.conventions/INDEX.md` は coding agent と人向けの入口です。
+index に沿って作業内容に関係する章を参照してください。

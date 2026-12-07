@@ -99,11 +99,13 @@ def make_stubs(base: Path, package: str, module: str) -> None:
 
 def install_templates(base: Path) -> None:
     templates = task_root() / "templates"
-    for name in (".dockerignore", ".gitignore", "conventions.md"):
+    for name in (".dockerignore", ".gitignore"):
         destination = base / name
         if empty_or_missing(destination):
             shutil.copyfile(templates / name, destination)
             print(f"installed template: {name}")
+
+    install_conventions(base)
 
     pyproject = base / "pyproject.toml"
     if not pyproject.is_file():
@@ -119,6 +121,51 @@ def install_templates(base: Path) -> None:
         with pyproject.open("a", encoding="utf-8") as file:
             file.write(f"\n\n{ruff}\n")
         print("installed template: [tool.ruff]")
+
+
+def install_conventions(base: Path) -> None:
+    """分割したプロジェクト規約を `.conventions/` へ配置する."""
+    source_root = task_root() / "templates" / "conventions"
+    destination_root = base / ".conventions"
+    if not source_root.is_dir():
+        raise RuntimeError(f"規約テンプレートが見つかりません: {source_root}")
+
+    for source in sorted(source_root.rglob("*")):
+        if not source.is_file():
+            continue
+        relative_path = source.relative_to(source_root)
+        destination = destination_root / relative_path
+        if empty_or_missing(destination):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+            print(f"installed convention: {destination.relative_to(base)}")
+
+    agent_instructions = base / "AGENTS.md"
+    pointer = (
+        "<!-- dotfiles:project-conventions:start -->\n"
+        "## プロジェクト規約\n\n"
+        "ファイルを変更する前に `.conventions/INDEX.md` と作業に関係する章を読んでください.\n"
+        "<!-- dotfiles:project-conventions:end -->\n"
+    )
+    if agent_instructions.is_symlink():
+        print("skipped AGENTS.md conventions pointer: file is a symlink")
+        return
+    if agent_instructions.exists() and not agent_instructions.is_file():
+        print("skipped AGENTS.md conventions pointer: path is not a file")
+        return
+    existing = (
+        agent_instructions.read_text(encoding="utf-8")
+        if agent_instructions.is_file()
+        else ""
+    )
+    if ".conventions/INDEX.md" not in existing:
+        with agent_instructions.open("a", encoding="utf-8") as file:
+            if existing and not existing.endswith("\n"):
+                file.write("\n")
+            if existing:
+                file.write("\n")
+            file.write(pointer)
+        print(f"updated: {agent_instructions.relative_to(base)}")
 
 
 def init_project(args: argparse.Namespace) -> None:
@@ -150,6 +197,12 @@ def init_project(args: argparse.Namespace) -> None:
     make_stubs(base, package, "example")
     install_templates(base)
     print(f"Python project initialized for package '{package}'.")
+
+
+def install_conventions_task(args: argparse.Namespace) -> None:
+    base = project_root()
+    install_conventions(base)
+    print(f"Project conventions installed in {base / '.conventions'}.")
 
 
 def add_feature(args: argparse.Namespace) -> None:
@@ -290,6 +343,11 @@ def parser() -> argparse.ArgumentParser:
         "--package", help="src/ 配下に複数 package がある場合に指定する"
     )
     init_parser.set_defaults(func=init_project)
+
+    conventions_parser = commands.add_parser(
+        "install-conventions", help="分割したプロジェクト規約を配置する"
+    )
+    conventions_parser.set_defaults(func=install_conventions_task)
 
     add_parser = commands.add_parser("add", help="feature を追加する")
     add_parser.add_argument("module", help="追加する feature 名")
