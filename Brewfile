@@ -53,6 +53,7 @@ brew "doxx"
 brew "yazi"
 brew "herdr"
 brew "terminal-browser"
+brew "memex"
 
 # misc
 brew "little-cms2"
