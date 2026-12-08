@@ -110,7 +110,7 @@ nvim --headless "+MasonUpdate" +qa
 echo "Link dotfiles."
 ln -s ~/dotfiles/.tmux.conf ~/.tmux.conf
 ln -s ~/dotfiles/.vimrc ~/.vimrc
-ln -s ~/dotfiles/vim ~/.vim
+ln -s ~/dotfiles/configs/gwq ~/.config/gwq
 
 mkdir -p ~/.config
 copilot_home="${COPILOT_HOME:-$HOME/.copilot}"

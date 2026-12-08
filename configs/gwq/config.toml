@@ -1,0 +1,18 @@
+[worktree]
+basedir = "~/worktrees"
+auto_mkdir = true
+
+[finder]
+preview = true
+
+[naming]
+template = "{{.Host}}/{{.Owner}}/{{.Repository}}/{{.Branch}}"
+sanitize_chars = { "/" = "/", ":" = "-" }
+
+[cd]
+launch_shell = false   # Use shell integration instead of launching a new shell
+auto_cd_on_add = false # Auto-cd after 'gwq add' when shell integration is active
+
+[ui]
+icons = true
+tilde_home = true
